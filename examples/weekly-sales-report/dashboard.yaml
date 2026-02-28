@@ -1,0 +1,134 @@
+# Example snapshot: Weekly Sales Report
+#
+# Built against Metabase's built-in Sample Database (H2, database ID 1).
+# SQL files are portable across any Metabase instance. Field IDs in MBQL
+# queries and parameter mappings are auto-assigned per instance — the IDs
+# below are from one specific install and will differ on yours.
+#
+# To reconstruct this dashboard on your own Metabase, look up the field IDs
+# for ORDERS.TOTAL, ORDERS.CREATED_AT, and PRODUCTS.CATEGORY in your instance
+# and update the references below.
+
+dashboard_id: 42
+name: Weekly Sales Report
+description: Sample dashboard tracking revenue and product sales
+parameters:
+- name: Date Range
+  slug: date_range
+  type: date/range
+  section_id: date
+- name: Category
+  slug: category
+  type: string/=
+  section_id: string
+  values_query_type: list
+tiles:
+- type: heading
+  position:
+    row: 0
+    col: 0
+    width: 24
+    height: 1
+  text: Sales Overview
+- card_id: 100
+  name: Total Revenue
+  display: scalar
+  query_type: query
+  position:
+    row: 1
+    col: 0
+    width: 6
+    height: 3
+  query:
+    database: 1
+    type: query
+    query:
+      source-table: 5
+      aggregation:
+      - - sum
+        - - field
+          - 42
+          - base-type: type/Float
+  visualization_settings:
+    column_settings:
+      '["name","sum"]':
+        number_style: currency
+        currency: USD
+  parameter_mappings:
+  - parameter_slug: date_range
+    card_id: 100
+    target:
+    - dimension
+    - - field
+      - 41
+      - base-type: type/DateTimeWithLocalTZ
+  - parameter_slug: category
+    card_id: 100
+    target:
+    - dimension
+    - - field
+      - 58
+      - base-type: type/Text
+- card_id: 101
+  name: Daily Revenue
+  display: line
+  query_type: native
+  position:
+    row: 1
+    col: 6
+    width: 12
+    height: 6
+  sql_file: 101_daily_revenue.sql
+  template_tags:
+    date_range:
+      type: dimension
+      dimension:
+      - field
+      - 41
+      - base-type: type/DateTimeWithLocalTZ
+      widget-type: date/range
+  parameter_mappings:
+  - parameter_slug: date_range
+    card_id: 101
+    target:
+    - dimension
+    - - template-tag
+      - date_range
+- card_id: 102
+  name: Top Products by Sales
+  display: bar
+  query_type: native
+  position:
+    row: 4
+    col: 0
+    width: 18
+    height: 6
+  sql_file: 102_top_products_by_sales.sql
+  template_tags:
+    date_range:
+      type: dimension
+      dimension:
+      - field
+      - 41
+      - base-type: type/DateTimeWithLocalTZ
+      widget-type: date/range
+    category:
+      type: dimension
+      dimension:
+      - field
+      - 58
+      - base-type: type/Text
+      widget-type: string/=
+  parameter_mappings:
+  - parameter_slug: date_range
+    card_id: 102
+    target:
+    - dimension
+    - - template-tag
+      - date_range
+  - parameter_slug: category
+    card_id: 102
+    target:
+    - dimension
+    - - template-tag
+      - category

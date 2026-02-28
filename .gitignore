@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tool output
+dashboards/
+
+# Environment / secrets
+.env*
+!.env*.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test caches
+.pytest_cache/
+
+# Claude Code
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db

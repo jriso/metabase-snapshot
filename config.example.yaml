@@ -1,0 +1,7 @@
+dashboards:
+  - id: 1
+    slug: weekly_sales_report
+  - id: 2
+    slug: customer_retention
+  - id: 3
+    slug: product_performance

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "metabase-snapshot"
+version = "0.1.0"
+description = "Snapshot, diff, compare, and reconstruct Metabase dashboards as git-trackable YAML + SQL."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "James Riso" },
+]
+keywords = ["metabase", "dashboard", "snapshot", "version-control", "git", "diff"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Version Control",
+]
+dependencies = [
+    "requests",
+    "pyyaml",
+    "python-dotenv",
+]
+
+[project.scripts]
+metabase-snapshot = "metabase_snapshot.snapshot:main"
+
+[project.urls]
+Homepage = "https://github.com/jriso/metabase-snapshot"
+Repository = "https://github.com/jriso/metabase-snapshot"
+Issues = "https://github.com/jriso/metabase-snapshot/issues"
